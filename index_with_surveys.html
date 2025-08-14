@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Lifetura - Building Your Life Forward</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+* {margin:0;padding:0;box-sizing:border-box;}
+body {font-family:'Poppins', sans-serif;background:#fff;color:#333;overflow-x:hidden;line-height:1.6;}
+
+/* Header Section */
+header {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #fff;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+  overflow: hidden;
+}
+header::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: 
+    radial-gradient(circle at 20% 50%, rgba(255,255,255,0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(255,255,255,0.08) 0%, transparent 50%),
+    radial-gradient(circle at 40% 80%, rgba(255,255,255,0.06) 0%, transparent 50%);
+  animation: float 25s ease-in-out infinite;
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  33% { transform: translateY(-20px) rotate(120deg); }
+  66% { transform: translateY(10px) rotate(240deg); }
+}
+
+.hero-content { 
+  position: relative; 
+  z-index: 2; 
+  max-width: 900px;
+  padding: 2rem;
+}
+
+.logo {
+  font-family: 'Inter', sans-serif;
+  font-size: 4.5rem;
+  font-weight: 700;
+  background: linear-gradient(45deg, #fff, #f8f9fa, #fff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 40px rgba(255,255,255,0.3);
+  animation: glow 3s ease-in-out infinite alternate;
+  margin-bottom: 1rem;
+}
+@keyframes glow {
+  from { text-shadow: 0 0 40px rgba(255,255,255,0.3); }
+  to { text-shadow: 0 0 60px rgba(255,255,255,0.8), 0 0 80px rgba(255,255,255,0.4); }
+}
+
+.tagline {
+  font-size: 1.8rem;
+  font-weight: 400;
+  opacity: 0.95;
+  margin-bottom: 1.5rem;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+
+.hero-description {
+  font-size: 1.2rem;
+  font-weight: 300;
+  opacity: 0.9;
+  max-width: 700px;
+  margin: 0 auto 2.5rem;
+  line-height: 1.7;
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.btn {
+  display: inline-block;
+  padding: 1rem 2rem;
+  font-size: 1.1rem;
+  font-weight: 500;
+  border-radius: 50px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.btn-primary {
+  background: rgba(255,255,255,0.2);
+  color: white;
+  backdrop-filter: blur(10px);
+  border: 2px solid rgba(255,255,255,0.3);
+}
+
+.btn-secondary {
+  background: rgba(255,255,255,0.1);
+  color: white;
+  border: 2px solid rgba(255,255,255,0.4);
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+}
+
+.btn-primary:hover {
+  background: rgba(255,255,255,0.3);
+  border-color: rgba(255,255,255,0.6);
+}
+
+.btn-secondary:hover {
+  background: rgba(255,255,255,0.2);
+  border-color: rgba(255,255,255,0.6);
+}
+
+/* Stats Section */
+.stats-section {
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  padding: 3rem 2rem;
+  text-align: center;
+}
+
+.stats-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 2rem;
+}
+
+.stat-item {
+  padding: 1rem;
+}
+
+.stat-number {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #667eea;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.stat-text {
+  font-size: 1rem;
+  color: #666;
+  font-weight: 500;
+}
+
+/* Main Content */
+section {
+  padding: 4rem 2rem;
+  max-width: 1200px;
+  margin: auto;
+}
+
+h2.section-title {
+  text-align: center;
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+  color: #2c3e50;
+  font-weight: 600;
+}
+
+.section-subtitle {
+  text-align: center;
+  font-size: 1.2rem;
+  color: #666;
+  margin-bottom: 3rem;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Opportunity Grid */
+.opportunities {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  margin-top: 3rem;
+}
+
+.opportunity {
+  background: #fff;
+  border-radius: 20px;
+  padding: 2rem;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+  border: 1px solid rgba(102,126,234,0.1);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.opportunity::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #667eea, #764ba2, #f093fb);
+}
+
+.opportunity:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+}
+
+.opportunity-icon {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+  display: block;
+}
+
+.opportunity h3 { 
+  color: #2c3e50; 
+  margin-bottom: 1rem; 
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+
+.opportunity p { 
+  color: #555; 
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
+
+.opportunity-link {
+  color: #667eea;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+  transition: color 0.3s ease;
+}
+
+.opportunity-link:hover {
+  color: #764ba2;
+}
+
+/* How It Works */
+.how-it-works {
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  padding: 4rem 2rem;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.step {
+  text-align: center;
+  padding: 2rem;
+  position: relative;
+}
+
+.step-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  border-radius: 50%;
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin-bottom: 1rem;
+}
+
+.step h3 {
+  color: #2c3e50;
+  margin-bottom: 1rem;
+  font-size: 1.3rem;
+}
+
+/* CTA Section */
+.cta-section {
+  background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+  color: white;
+  text-align: center;
+  padding: 4rem 2rem;
+}
+
+.cta-content {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.cta-section h2 {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+  color: white;
+}
+
+.cta-section p {
+  font-size: 1.2rem;
+  margin-bottom: 2rem;
+  opacity: 0.9;
+}
+
+.cta-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.btn-cta {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  padding: 1.2rem 2.5rem;
+  font-size: 1.1rem;
+}
+
+.btn-cta:hover {
+  background: linear-gradient(135deg, #5a6fd8, #6a4190);
+}
+
+/* Footer */
+footer {
+  background: #2c3e50;
+  color: #fff;
+  text-align: center;
+  padding: 3rem 2rem 2rem;
+}
+
+.footer-content {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+.footer-links a {
+  color: #667eea;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+  color: #f093fb;
+}
+
+/* Responsive Design */
+@media(max-width:768px) {
+  .logo { font-size: 3rem; }
+  .tagline { font-size: 1.4rem; }
+  .hero-description { font-size: 1.1rem; }
+  .section-title { font-size: 2rem; }
+  .hero-buttons, .cta-buttons { flex-direction: column; align-items: center; }
+  .btn { width: 100%; max-width: 300px; }
+  .stats-container { grid-template-columns: 1fr 1fr; }
+  .stat-number { font-size: 2rem; }
+}
+
+@media(max-width:480px) {
+  .logo { font-size: 2.5rem; }
+  .hero-content { padding: 1rem; }
+  section { padding: 3rem 1rem; }
+  .stats-container { grid-template-columns: 1fr; }
+}
+
+/* === Added: About Page polish, Modal, Floating Join Button, and Form styles === */
+.page-header {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  padding: 3rem 2rem;
+  text-align: center;
+  border-radius: 16px;
+  margin: 2rem auto;
+  max-width: 1100px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+}
+.page-header h1 { font-size: 2.2rem; margin-bottom: .5rem; }
+.page-header p { opacity: .95; }
+
+.page-content {
+  max-width: 900px;
+  margin: 0 auto 4rem;
+  font-size: 1.08rem;
+  line-height: 1.75;
+}
+
+.back-btn {
+  display: inline-block;
+  margin: 1rem 0 2rem;
+  text-decoration: none;
+  color: #667eea;
+  font-weight: 600;
+}
+.back-btn:hover { color: #764ba2; }
+
+.highlight-box {
+  background: #f8f9fe;
+  padding: 1.5rem 1.75rem;
+  border-left: 5px solid #667eea;
+  border-radius: 12px;
+  margin: 2rem 0;
+  box-shadow: 0 8px 24px rgba(102,126,234,0.08);
+}
+
+.stats-highlight {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(160px,1fr));
+  gap: 1rem;
+  margin: 2rem 0 2.5rem;
+}
+.stat-highlight { 
+  background: #fff; 
+  border: 1px solid rgba(102,126,234,0.15);
+  border-radius: 12px; 
+  padding: 1rem; 
+  text-align:center; 
+  box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+}
+.stat-highlight .number { 
+  display:block; 
+  font-size:1.6rem; 
+  color:#667eea; 
+  font-weight:700; 
+}
+.stat-highlight .label { 
+  display:block; 
+  color:#666; 
+  font-weight:500; 
+  margin-top:.25rem;
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.25rem;
+  margin: 1rem 0 2.5rem;
+}
+.feature-item {
+  background:#fff;
+  border: 1px solid rgba(102,126,234,0.12);
+  border-radius: 14px;
+  padding: 1.25rem 1.25rem 1.1rem;
+  box-shadow: 0 10px 24px rgba(0,0,0,0.06);
+}
+.feature-item h4 { margin-bottom:.5rem; }
+.feature-item p { color:#555; }
+
+/* Modal styles */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 999;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background: rgba(0,0,0,0.5);
+  backdrop-filter: blur(3px);
+}
+.modal-content {
+  background: #ffffff;
+  margin: 4% auto;
+  border-radius: 20px;
+  max-width: 620px;
+  border: 1px solid rgba(102,126,234,0.18);
+  box-shadow: 0 30px 80px rgba(0,0,0,0.25);
+  animation: modalIn .4s ease;
+}
+@keyframes modalIn {
+  from { transform: translateY(12px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid #eee;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border-radius: 20px 20px 0 0;
+}
+.modal-header h3 { font-size: 1.3rem; }
+.modal-header .close {
+  font-size: 1.8rem; 
+  cursor: pointer; 
+  font-weight: 300;
+  opacity: .9;
+}
+.modal-header .close:hover { opacity: 1; }
+
+.modal-body { padding: 1.25rem 1.5rem 1.5rem; }
+.modal-description { margin-bottom: .75rem; color:#444; }
+.priority-badge {
+  display: inline-block;
+  background: #ffedd5;
+  color: #b45309;
+  padding: .35rem .6rem;
+  border-radius: 999px;
+  font-size: .85rem;
+  font-weight: 700;
+  margin-bottom: .65rem;
+  border: 1px dashed #fb923c;
+}
+
+/* Form styles */
+#interestForm .form-group { margin-bottom: 1rem; }
+#interestForm label {
+  display:block;
+  font-weight:600;
+  margin-bottom:.35rem;
+}
+#interestForm input,
+#interestForm select,
+#interestForm textarea {
+  width: 100%;
+  padding: .8rem .9rem;
+  border: 1px solid #d9dcef;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 1rem;
+  outline: none;
+  transition: border .2s ease, box-shadow .2s ease;
+  background:#fafbff;
+}
+#interestForm textarea { min-height: 100px; resize: vertical; }
+#interestForm input:focus,
+#interestForm select:focus,
+#interestForm textarea:focus {
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102,126,234,.15);
+  background:#fff;
+}
+.btn-submit {
+  width: 100%;
+  padding: 1rem 1.25rem;
+  border: none;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 1.05rem;
+  cursor: pointer;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  transition: transform .1s ease, box-shadow .2s ease;
+}
+.btn-submit:hover { transform: translateY(-1px); box-shadow: 0 12px 24px rgba(102,126,234,.25); }
+
+/* Floating Join button */
+#floatingJoinBtn {
+  position: fixed;
+  bottom: 22px;
+  right: 22px;
+  background: linear-gradient(135deg, #ff9800, #f44336);
+  color: white;
+  padding: 0.9rem 1.2rem;
+  border-radius: 999px;
+  font-size: 1rem;
+  font-weight: 800;
+  box-shadow: 0 10px 28px rgba(0,0,0,0.25);
+  cursor: pointer;
+  animation: pulse 2s infinite;
+  z-index: 10000;
+  border: 0;
+}
+#floatingJoinBtn .badge {
+  background: white;
+  color: #f44336;
+  border-radius: 999px;
+  padding: .1rem .5rem;
+  font-size: .75rem;
+  font-weight: 900;
+  margin-left: .5rem;
+}
+@keyframes pulse {
+  0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(244,67,54,.35); }
+  70% { transform: scale(1.04); box-shadow: 0 0 0 18px rgba(244,67,54,0); }
+  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(244,67,54,0); }
+}
+
+/* Responsive tweaks for About page */
+@media (max-width:768px) {
+  .page-header { margin: 1rem; border-radius: 14px; }
+  .page-content { padding: 0 1rem; }
+}
+
+
+/* Surveys section minor spacing tweak */
+#surveys .opportunity p { margin-bottom: 1rem; }
+
+</style>
+</head>
+<body>
+
+<!-- Main Landing Page -->
+<div id="homePage" class="page active">
+
+<header>
+  <div class="hero-content">
+    <div class="logo">Lifetura</div>
+    <div class="tagline">Building Your Life Forward</div>
+    <div class="hero-description">
+      The comprehensive platform connecting retirement-stage adults with meaningful opportunities across research, mentorship, culture, travel, and wellness—transforming retirement from an ending into an exciting new beginning.
+    </div>
+    <div class="hero-buttons">
+      <a href="#opportunities" class="btn btn-primary">Explore Opportunities</a>
+      <a href="#" class="btn btn-secondary" onclick="openModal('community')">Join Our Community</a>
+    </div>
+  </div>
+</header>
+
+<section class="stats-section">
+  <div class="stats-container">
+    <div class="stat-item">
+      <span class="stat-number">54M+</span>
+      <span class="stat-text">Adults in or approaching retirement in the US</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-number">95M+</span>
+      <span class="stat-text">Expected by 2060</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-number">6</span>
+      <span class="stat-text">Key life areas we connect you to</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-number">∞</span>
+      <span class="stat-text">Possibilities for your next chapter</span>
+    </div>
+  </div>
+</section>
+
+<section id="opportunities">
+  <h2 class="section-title">Your Next Chapter Awaits</h2>
+  <p class="section-subtitle">Connect with meaningful opportunities that match your interests, skills, and dreams</p>
+  
+  <div class="opportunities">
+    <div class="opportunity">
+      <span class="opportunity-icon">🔬</span>
+      <h3>Health & Research Participation</h3>
+      <p>Get early access to breakthrough health studies and cutting-edge treatments. Many participants receive free health screenings, compensation, and the latest medical insights for their conditions.</p>
+      <a href="#" class="opportunity-link" onclick="openModal('research')">Learn About Health Benefits →</a>
+    </div>
+    
+    <div class="opportunity">
+      <span class="opportunity-icon">💪</span>
+      <h3>Wellness & Vitality Programs</h3>
+      <p>Join exclusive fitness classes, nutrition programs, and wellness retreats designed specifically for your life stage. Many programs are subsidized or free for members.</p>
+      <a href="#" class="opportunity-link" onclick="openModal('wellness')">Boost Your Health →</a>
+    </div>
+    
+    <div class="opportunity">
+      <span class="opportunity-icon">🌟</span>
+      <h3>Paid Mentorship & Consulting</h3>
+      <p>Earn $50-200/hour sharing your expertise with startups and professionals. Set your own schedule while building meaningful relationships with the next generation.</p>
+      <a href="#" class="opportunity-link" onclick="openModal('mentorship')">Start Earning →</a>
+    </div>
+    
+    <div class="opportunity">
+      <span class="opportunity-icon">🎭</span>
+      <h3>Exclusive Cultural Experiences</h3>
+      <p>Access member-only events at museums, symphony halls, and art centers. Behind-the-scenes tours, meet-the-artist sessions, and VIP cultural experiences.</p>
+      <a href="#" class="opportunity-link" onclick="openModal('culture')">Explore Culture →</a>
+    </div>
+    
+    <div class="opportunity">
+      <span class="opportunity-icon">✈️</span>
+      <h3>Curated Group Travel</h3>
+      <p>Join small-group adventures with like-minded travelers. Professional trip leaders, carefully selected accommodations, and built-in companionship make travel stress-free and enjoyable.</p>
+      <a href="#" class="opportunity-link" onclick="openModal('travel')">Plan Your Adventure →</a>
+    </div>
+    
+    <div class="opportunity">
+      <span class="opportunity-icon">🏠</span>
+      <h3>Dream Fulfillment Support</h3>
+      <p>Get funding, resources, and expert guidance to pursue that passion project you've always wanted to tackle. From writing to entrepreneurship, we provide the support you need to succeed.</p>
+      <a href="#" class="opportunity-link" onclick="openModal('dreams')">Pursue Your Dreams →</a>
+    </div>
+  </div>
+</section>
+
+<section class="how-it-works">
+  <h2 class="section-title">How It Works</h2>
+  <p class="section-subtitle">Getting started is simple—we handle the complex matching behind the scenes</p>
+  
+  <div class="steps">
+    <div class="step">
+      <div class="step-number">1</div>
+      <h3>Create Your Profile</h3>
+      <p>Tell us about your interests, skills, dreams, and what you want to explore in this exciting chapter of life.</p>
+    </div>
+    
+    <div class="step">
+      <div class="step-number">2</div>
+      <h3>Discover Matches</h3>
+      <p>Our platform connects you with opportunities, people, and experiences perfectly suited to your goals and interests.</p>
+    </div>
+    
+    <div class="step">
+      <div class="step-number">3</div>
+      <h3>Build Forward</h3>
+      <p>Engage in meaningful activities, form lasting relationships, and create the retirement life you've always envisioned.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2 class="section-title">Why Choose Lifetura?</h2>
+  <div class="opportunities">
+    <div class="opportunity">
+      <span class="opportunity-icon">🎯</span>
+      <h3>Purpose-Driven</h3>
+      <p>Every connection we make is designed to add meaning, purpose, and fulfillment to your life journey.</p>
+    </div>
+    
+    <div class="opportunity">
+      <span class="opportunity-icon">🤝</span>
+      <h3>Community First</h3>
+      <p>Build lasting relationships with peers who share your values, interests, and zest for life's possibilities.</p>
+    </div>
+    
+    <div class="opportunity">
+      <span class="opportunity-icon">🔄</span>
+      <h3>Intergenerational Bridge</h3>
+      <p>Connect across generations, sharing your wisdom while learning from fresh perspectives and new ideas.</p>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section" id="join">
+  <div class="cta-content">
+    <h2>Ready to Build Your Life Forward?</h2>
+    <p>Join thousands of others who are transforming their retirement years into their most meaningful chapter yet.</p>
+    <div class="cta-buttons">
+      <a href="#" class="btn btn-cta" onclick="openModal('assessment')">Take Our Life Assessment</a>
+      <a href="#" class="btn btn-secondary" onclick="openModal('partners')">For Researchers & Partners</a>
+    
+      <a href="https://forms.gle/NGdCgnfTVrXYkSBe9" target="_blank" rel="noopener" class="btn btn-cta">Survey for Older Adults</a>
+      <a href="https://forms.gle/NB5oLSWMZs6Z1QFHA" target="_blank" rel="noopener" class="btn btn-secondary">Survey for Researchers</a>
+
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-content">
+    <div class="footer-links">
+      <a href="#" onclick="showPage('about')">About</a>
+      <a href="#opportunities">Opportunities</a>
+      <a href="#" onclick="openModal('community')">Community</a>
+      <a href="#" onclick="openModal('partners')">Partners</a>
+      <a href="mailto:info@lifetura.com">Contact</a>
+      <a href="#" onclick="showPage('privacy')">Privacy</a>
+          <a href="#surveys">Surveys</a>
+    </div>
+    <p>Email us at <a href="mailto:info@lifetura.com" style="color:#667eea;">info@lifetura.com</a></p>
+    <p style="margin-top:1rem; opacity:0.8; font-size:0.9rem;">© 2025 Lifetura. Building lives forward, one connection at a time.</p>
+  </div>
+
+<section id="surveys">
+  <h2 class="section-title">Help Shape Lifetura</h2>
+  <p class="section-subtitle">We’re gathering insights from older adults and researchers to guide our next steps.</p>
+
+  <div class="opportunities">
+    <div class="opportunity">
+      <span class="opportunity-icon">📝</span>
+      <h3>Survey for Older Adults</h3>
+      <p>Are you 45+ and open to sharing your needs and interests? Your input helps us design programs that truly support your next chapter.</p>
+      <a href="https://forms.gle/NGdCgnfTVrXYkSBe9" target="_blank" rel="noopener" class="opportunity-link">Take the survey →</a>
+    </div>
+
+    <div class="opportunity">
+      <span class="opportunity-icon">🔬</span>
+      <h3>Survey for Researchers</h3>
+      <p>Are you a researcher working with aging populations? Tell us about your challenges and recruitment needs so we can build the right tools.</p>
+      <a href="https://forms.gle/NB5oLSWMZs6Z1QFHA" target="_blank" rel="noopener" class="opportunity-link">Take the survey →</a>
+    </div>
+  </div>
+</section>
+
+
+</footer>
+
+</div><!-- End Main Landing Page -->
+
+<!-- About Page -->
+<div id="aboutPage" class="page" style="display: none;">
+  <div class="page-header">
+    <h1>About Lifetura</h1>
+    <p>Building Lives Forward, One Connection at a Time</p>
+  </div>
+  
+  <div class="page-content">
+    <a href="#" onclick="showPage('home')" class="back-btn">← Back to Home</a>
+    
+    <div class="highlight-box">
+      <p>Lifetura was born from a simple observation: millions of adults in or approaching retirement face fragmented support systems that fail to address their complete life needs. At the same time, society loses access to their vast wisdom, experience, and potential contributions. We saw an opportunity to bridge this gap.</p>
+    </div>
+    
+    <h2>Our Mission</h2>
+    <p>To create a comprehensive life platform that empowers adults planning for and living their retirement years to fulfill their complete life needs - physically, mentally, and socially. Lifetura bridges these individuals with all aspects of society - from healthcare and research opportunities to young entrepreneurs and dream fulfillment.</p>
+    
+    <div class="stats-highlight">
+      <div class="stat-highlight">
+        <span class="number">54M+</span>
+        <span class="label">Adults Ready for Change</span>
+      </div>
+      <div class="stat-highlight">
+        <span class="number">6</span>
+        <span class="label">Key Life Areas</span>
+      </div>
+      <div class="stat-highlight">
+        <span class="number">95M+</span>
+        <span class="label">Expected by 2060</span>
+      </div>
+    </div>
+    
+    <h2>What Makes Us Different</h2>
+    
+    <div class="feature-grid">
+      <div class="feature-item">
+        <h4>🎯 Purpose-Driven Engagement</h4>
+        <p>We focus on meaningful connections rather than purely transactional relationships. Every opportunity on our platform is designed to add purpose and fulfillment to your life.</p>
+      </div>
+      
+      <div class="feature-item">
+        <h4>🚀 "Building Life Forward" Philosophy</h4>
+        <p>We reject the notion that retirement is an ending. Instead, we see it as an exciting new chapter full of possibilities. We empower active life construction rather than passive aging services.</p>
+      </div>
+      
+      <div class="feature-item">
+        <h4>🤝 Intergenerational Focus</h4>
+        <p>We believe in the power of connections across generations. Our platform facilitates meaningful exchanges between older adults and younger generations, creating mutual benefit and understanding.</p>
+      </div>
+      
+      <div class="feature-item">
+        <h4>👥 Community Building</h4>
+        <p>We create ongoing relationships and lasting communities, not just one-time interactions. Our members become part of a vibrant ecosystem of like-minded individuals.</p>
+      </div>
+    </div>
+    
+    <h2>Our Vision</h2>
+    <p>We envision a world where retirement is seen as the most exciting and fulfilling chapter of life - where wisdom meets opportunity, where dreams become reality, and where every individual continues to grow, contribute, and thrive regardless of age.</p>
+    
+    <h2>The Impact We're Creating</h2>
+    
+    <h3>🌟 For Individuals</h3>
+    <p>Meaningful connections, purpose-driven activities, dream fulfillment, and vibrant community engagement.</p>
+    
+    <h3>🏛️ For Society</h3>
+    <p>Access to decades of wisdom and experience, enhanced research capabilities, stronger intergenerational bonds, and more engaged communities.</p>
+    
+    <h3>🚀 For the Future</h3>
+    <p>A new model of aging that celebrates continued growth, contribution, and possibility.</p>
+    
+    <div class="highlight-box">
+      <p>Whether you're planning for retirement, currently retired, or represent an organization looking to connect with engaged older adults, we invite you to be part of this transformative movement. Together, we're not just changing how people age - we're revolutionizing what it means to build a life forward.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Privacy Page -->
+<div id="privacyPage" class="page" style="display: none;">
+  <div class="page-header">
+    <h1>Privacy Policy</h1>
+    <p>Your Privacy is Our Priority</p>
+  </div>
+  
+  <div class="page-content">
+    <a href="#" onclick="showPage('home')" class="back-btn">← Back to Home</a>
+    
+    <h2>Information We Collect</h2>
+    <p>We collect information you provide directly to us, such as when you create an account, fill out a form, or communicate with us. This may include your name, email address, phone number, and information about your interests and preferences.</p>
+    
+    <h2>How We Use Your Information</h2>
+    <p>We use the information we collect to:</p>
+    <p>• Provide and improve our services<br>
+    • Match you with relevant opportunities<br>
+    • Communicate with you about our platform<br>
+    • Ensure the safety and security of our community<br>
+    • Comply with legal obligations</p>
+    
+    <h2>Information Sharing</h2>
+    <p>We do not sell, trade, or otherwise transfer your personal information to third parties without your consent, except as described in this policy. We may share information with trusted partners who help us operate our platform, provided they agree to keep this information confidential.</p>
+    
+    <h2>Data Security</h2>
+    <p>We implement appropriate security measures to protect your personal information against unauthorized access, alteration, disclosure, or destruction. However, no method of transmission over the internet is 100% secure.</p>
+    
+    <h2>Your Rights</h2>
+    <p>You have the right to access, update, or delete your personal information. You may also opt out of certain communications from us. To exercise these rights, please contact us at info@lifetura.com.</p>
+    
+    <h2>Contact Us</h2>
+    <p>If you have any questions about this Privacy Policy, please contact us at info@lifetura.com.</p>
+    
+    <p><em>Last updated: August 2025</em></p>
+  </div>
+</div>
+
+<!-- Modal Structure -->
+<div id="interestModal" class="modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <span class="close">&times;</span>
+      <h3 id="modalTitle">Join Our Community</h3>
+    </div>
+    <div class="modal-body">
+      <p class="modal-description" id="modalDescription">
+        We're building something amazing and would love to keep you informed about opportunities that match your interests.
+      </p>
+      <form id="interestForm">
+        <div class="form-group">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" required>
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="email" required>
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone Number (Optional)</label>
+          <input type="tel" id="phone" name="phone">
+        </div>
+        <div class="form-group">
+          <label for="age">Age Range</label>
+          <select id="age" name="age">
+            <option value="">Select age range</option>
+            <option value="45-54">45-54</option>
+            <option value="55-64">55-64</option>
+            <option value="65-74">65-74</option>
+            <option value="75+">75+</option>
+          </select>
+        </div>
+        <div class="form-group" id="specificInterestGroup">
+          <label for="specificInterest">Specific Interest</label>
+          <textarea id="specificInterest" name="specificInterest" placeholder="Tell us what excites you most about this opportunity..."></textarea>
+        </div>
+        <button type="submit" class="btn-submit">Keep Me Informed</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+// Modal content for different opportunities
+const modalContent = {
+  research: {
+    title: "Health & Research Benefits",
+    description: "Participate in health studies and gain early access to breakthrough treatments. Many studies offer free comprehensive health screenings, monetary compensation ($100-500+ per study), and priority access to new therapies. Stay at the forefront of medical advances while contributing to discoveries that could benefit you and your loved ones."
+  },
+  mentorship: {
+    title: "Paid Mentorship Opportunities",
+    description: "Monetize your decades of experience by mentoring entrepreneurs and professionals. Set your own rates ($50-200/hour), choose your schedule, and work with hand-picked mentees who value your expertise. Build meaningful relationships while earning substantial income in retirement."
+  },
+  culture: {
+    title: "Exclusive Cultural Access",
+    description: "Enjoy VIP access to museums, symphonies, theaters, and art centers. Member-only events, behind-the-scenes tours, meet-the-artist sessions, and premium seating. Experience culture at the highest level with like-minded companions."
+  },
+  travel: {
+    title: "Premium Group Travel",
+    description: "Travel in small groups (8-12 people) with professional trip leaders and carefully curated itineraries. No more planning stress, solo dining, or safety concerns. Built-in companionship with interesting, well-traveled peers who share your curiosity about the world."
+  },
+  wellness: {
+    title: "Comprehensive Wellness Programs",
+    description: "Access fitness classes, nutrition consultations, wellness retreats, and health coaching designed specifically for your age group. Many programs are subsidized or free for members. Stay vital, healthy, and energetic with expert guidance and peer support."
+  },
+  dreams: {
+    title: "Dream Project Support",
+    description: "Turn your passion projects into reality with funding, expert guidance, and resource connections. Whether it's writing a book, starting a business, learning new skills, or creative pursuits, we provide the support, connections, and sometimes funding to make it happen."
+  },
+  assessment: {
+    title: "Personal Life Assessment",
+    description: "Our comprehensive assessment helps us understand your interests, goals, and dreams so we can connect you with the perfect opportunities. It takes just 10 minutes and opens up a world of possibilities tailored specifically to you."
+  },
+  partners: {
+    title: "Research & Institutional Partners",
+    description: "Join leading universities, research institutions, and organizations in creating meaningful connections with engaged older adults. Let's discuss how Lifetura can support your goals while providing real value to our community members."
+  },
+  community: {
+    title: "🌟 Join Our Founding Community",
+    description: "Be among the first 1,000 founding members to experience Lifetura! Founding members receive priority access to all programs, exclusive member-only events, special pricing on premium services, and the opportunity to shape our platform's future."
+  }
+};
+
+// Modal functionality
+function openModal(type) {
+  const modal = document.getElementById('interestModal');
+  const title = document.getElementById('modalTitle');
+  const description = document.getElementById('modalDescription');
+  const form = document.getElementById('interestForm');
+  
+  // Set content based on type
+  const content = modalContent[type] || modalContent.community;
+  title.textContent = content.title;
+  
+  // Special handling for community modal
+  if (type === 'community') {
+    description.innerHTML = `
+      <div class="priority-badge">🔥 Limited Time - Founding Members Only</div>
+      <div class="modal-description">
+        ${content.description}
+      </div>
+    `;
+  } else {
+    description.innerHTML = `<div class="modal-description">${content.description}</div>`;
+  }
+  
+  // Add hidden field to track interest type
+  let hiddenInput = document.getElementById('interestType');
+  if (!hiddenInput) {
+    hiddenInput = document.createElement('input');
+    hiddenInput.type = 'hidden';
+    hiddenInput.id = 'interestType';
+    hiddenInput.name = 'interestType';
+    form.appendChild(hiddenInput);
+  }
+  hiddenInput.value = type;
+  
+  // Show modal
+  modal.style.display = 'block';
+  document.body.style.overflow = 'hidden';
+}
+
+// Close modal functionality
+function closeModal() {
+  const modal = document.getElementById('interestModal');
+  modal.style.display = 'none';
+  document.body.style.overflow = '';
+  // Reset form
+  document.getElementById('interestForm').reset();
+}
+
+// Event listeners
+document.addEventListener('DOMContentLoaded', function() {
+  // === Added: Growth gating & floating button ===
+  try {
+    const seenKey = 'lifetura_seen_modal_v1';
+    const hasSeen = localStorage.getItem(seenKey) === '1';
+    if (!hasSeen) {
+      setTimeout(() => {
+        openModal('community');
+        localStorage.setItem(seenKey, '1');
+      }, 5000);
+    }
+  } catch (e) { }
+
+  const floatingBtn = document.getElementById('floatingJoinBtn');
+  if (floatingBtn) {
+    floatingBtn.addEventListener('click', () => openModal('community'));
+  }
+
+  const modal = document.getElementById('interestModal');
+  const closeBtn = document.querySelector('.close');
+  
+  // Close modal when clicking X
+  closeBtn.onclick = closeModal;
+  
+  // Close modal when clicking outside
+  window.onclick = function(event) {
+    if (event.target === modal) {
+      closeModal();
+    }
+  }
+  
+  // Handle form submission
+  document.getElementById('interestForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    // Get form data
+    const formData = new FormData(this);
+    const data = Object.fromEntries(formData);
+    
+    // Here you would typically send the data to your backend
+    console.log('Form submission:', data);
+    
+    // Show success message
+    alert('Thank you for your interest! We\'ll be in touch soon with more information.');
+    
+    // Close modal
+    closeModal();
+  });
+});
+
+// Page Navigation System
+function showPage(pageId) {
+  // Hide all pages
+  const pages = document.querySelectorAll('.page');
+  pages.forEach(page => {
+    page.classList.remove('active');
+    page.style.display = 'none';
+  });
+  
+  // Show selected page
+  const targetPageId = pageId === 'home' ? 'homePage' : pageId + 'Page';
+  const targetPage = document.getElementById(targetPageId);
+  
+  if (targetPage) {
+    targetPage.classList.add('active');
+    targetPage.style.display = 'block';
+    // Scroll to top
+    window.scrollTo(0, 0);
+  } else {
+    // Fallback to home page if target not found
+    const homePage = document.getElementById('homePage');
+    if (homePage) {
+      homePage.classList.add('active');
+      homePage.style.display = 'block';
+    }
+  }
+}
+</script>
+
+<button id="floatingJoinBtn" aria-label="Join our founding community">
+  Join our community <span class="badge">Beta</span>
+</button>
+
+</body>
+</html>
